@@ -1,0 +1,75 @@
+{
+  "version": "v0.4",
+  "project": {
+    "name": "The Average Number of Goldbach Representations: Theorem 2, unconditional",
+    "description": "Let G(n) be the sum of Λ(m)Λ(m') over m + m' = n, the von Mangoldt-weighted count of Goldbach representations. The result is the asymptotic formula Σ_{n≤N} (1 − n/N) G(n) = N²/6 − 2 Σ_ρ N^{ρ+1}/(ρ(ρ+1)(ρ+2)) + O(N), where ρ runs over the nontrivial zeros of the Riemann zeta function. Goldston and Yang proved it assuming the Riemann Hypothesis; the statement proved here has no such hypothesis. The conditional argument is ported from sthubbar/goldbach-lean, and the hypothesis is discharged by the Lean proof of RH in the markprizmic1-source/artin-lean dependency.",
+    "authors": [
+      "Joe Salamy"
+    ],
+    "license": "Apache-2.0",
+    "responsible_maintainers": [
+      "Joe Salamy"
+    ]
+  },
+  "classification": {
+    "arxiv": [
+      "math.NT"
+    ],
+    "msc2020": [
+      "11P32",
+      "11M26",
+      "11N05"
+    ]
+  },
+  "sources": [
+    {
+      "title": "The Average Number of Goldbach Representations",
+      "type": "paper",
+      "relationship": "adapts",
+      "note": "Theorem 2. The source assumes the hypothesis; this statement does not.",
+      "author_endorsement": "not-contacted",
+      "location": "https://arxiv.org/abs/1601.06902"
+    }
+  ],
+  "related_formalizations": [
+    {
+      "id": "https://github.com/sthubbar/goldbach-lean/tree/ba968b41ab990409ba9737ca15b0e4f23d0dd593",
+      "relationship": "adapts",
+      "note": "Port of its conditional proof. The Lean files of the entry entries/goldstonyang2016 (author Steve Hubbard, Apache-2.0; its PORTING.md says AI agents wrote most of them). The copied NOTICE matches this commit. Ignoring module headers, imports and blank lines, 54 of the 65 vendored Lean files are identical to it. The other 11 differ by small changes for Mathlib v4.36.0, a restored copy of Mathlib's linear_combination' tactic file, the removal of two example `axiom` lines from the documentation comment of a tactic support file, and, in GYTheorem2RH.lean, the renaming of the conditional theorem to gy_theorem2_of_RH and a new theorem that applies it to the proof of RH in markprizmic1-source/artin-lean. The 16 files under PNTPort/StrongPNT come, through that repository, from AlexKontorovich/PrimeNumberTheoremAnd (commit c39a751132c88b6e8080b74c74023fd95b3d8be0, Apache-2.0)."
+    },
+    {
+      "id": "https://github.com/markprizmic1-source/artin-lean",
+      "relationship": "builds-on",
+      "note": "OpenAI's Lean proof of the extended Riemann hypothesis, ported to Mathlib v4.36.0; it discharges the hypothesis."
+    }
+  ],
+  "status": {
+    "scope": "Theorem 2",
+    "sorry_count": 0,
+    "sorry_in_definitions": 0,
+    "axioms": []
+  },
+  "automation": {
+    "methods": [
+      {
+        "method": "autonomous",
+        "models": [
+          "opencode-go/deepseek-v4.1-flash:high"
+        ],
+        "framework": "omp agent swarm",
+        "tool_setup": "AI agents chose the theorem, wrote or ported the Lean code and compared the statement with the paper."
+      }
+    ],
+    "notes": "No human reviewed the Lean code or the statement before submission."
+  },
+  "fidelity": {
+    "divergences": "The error term is written as an explicit inequality with one absolute constant K for all integers N ≥ 2; the paper's theorem writes O(N) and gives no range for N. The sum over zeros counts each zero with its multiplicity, the usual convention, which the paper does not spell out. Nontrivial zeros are defined as the zeros with 0 < Re ρ < 1. The sum of G(n) starts at n = 0 and the sum defining G(n) allows m = 0 or m' = 0, but these terms vanish because Λ(0) = 0. Absolute convergence of the sum over zeros is added as a separate theorem for every N ≥ 1, so the infinite sum is a genuine one. The Lean proof bounds the error by Cramér's mean square estimate for ψ(x) − x and the explicit formula for the integral of ψ, not by the paper's circle method argument. Theorem 1 of the paper (the unweighted average with error O(N log³ N)) is not claimed."
+  },
+  "review": {
+    "status": "agent-reviewed",
+    "reviewers": [
+      "an AI agent"
+    ],
+    "notes": "An AI agent compared Claim.lean with the paper; Lean's comparator accepted the proof."
+  }
+}

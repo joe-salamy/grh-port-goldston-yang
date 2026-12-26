@@ -1,0 +1,14 @@
+{
+ "challenge_module": "Claim",
+ "solution_module": "ClaimProof",
+ "theorem_names": [
+  "LeanLab.GoldbachAverage.gy_theorem2_proved",
+  "LeanLab.GoldbachAverage.gy_zeroSum_summable"
+ ],
+ "definition_names": [],
+ "permitted_axioms": [
+  "propext",
+  "Quot.sound",
+  "Classical.choice"
+ ]
+}
